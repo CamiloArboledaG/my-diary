@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EntryCard from '../components/EntryCard.astro';
+import { getCollection } from 'astro:content';
+
+const allEntries = await getCollection('entries');
+const sorted = allEntries.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+const latest = sorted.slice(0, 3);
+---
+
+<Layout title="Diario de un Viajero">
+  <div class="ruled-border mt-2 mb-10">
+    <p class="font-serif text-center italic text-sm opacity-40" style="color: #4a3d35;">
+      "Escribir es la forma más profunda de leer la vida."
+    </p>
+  </div>
+
+  <section>
+    <h2 class="font-script mb-7" style="color: #2d3b2a; font-size:2rem;">
+      Entradas recientes
+    </h2>
+
+    {latest.map((entry) => (
+      <EntryCard
+        title={entry.data.title}
+        date={entry.data.date}
+        excerpt={entry.data.excerpt}
+        slug={entry.id}
+        mood={entry.data.mood}
+      />
+    ))}
+
+    {sorted.length > 3 && (
+      <div class="text-center mt-4">
+        <a
+          href="/entradas"
+          class="font-script opacity-50 hover:opacity-80 transition-opacity"
+          style="font-size:1.2rem; color: #6b4c3b;"
+        >
+          ver todas las entradas →
+        </a>
+      </div>
+    )}
+  </section>
+</Layout>

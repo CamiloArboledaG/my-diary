@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-forest:      #2d3b2a;
+  --color-leather:     #6b4c3b;
+  --color-tan:         #a08060;
+  --color-cream:       #f0ead8;
+  --color-ink:         #1a1a1a;
+  --color-ink-light:   #4a3d35;
+  --color-paper:       #f5f0e4;
+
+  --font-script: 'Dancing Script', cursive;
+  --font-serif:  'Cormorant Garamond', serif;
+  --font-title:  'Great Vibes', cursive;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+
+.font-script { font-family: var(--font-script); }
+.font-title  { font-family: var(--font-title); }
+.font-serif  { font-family: var(--font-serif); }
+
+/*
+  Grid: líneas cada 32px.
+  background-position: 0 20px → primera línea a los 51px desde el top del artículo.
+  El prose empieza con padding-top: 212px (= 20 + 31 + 6×32 - 21px de baseline ≈ línea 7).
+  Fórmula: padding-top = 20 + N×32 donde N ajusta cuántas líneas saltar el sticker.
+*/
+.paper {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    #d6c9a8 31px,
+    #d6c9a8 32px
+  );
+  background-position: 0 20px;
+  background-attachment: local;
+}
+
+.entry-sticker {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  max-width: 380px;
+  text-align: center;
+  z-index: 10;
+  background-color: #ede8d8;
+  border-radius: 4px;
+  padding: 1rem 1.5rem 1.2rem;
+  box-shadow: 1px 3px 12px rgba(0,0,0,0.13), 0 0 0 1px rgba(160,128,96,0.18);
+}
+
+/* cinta adhesiva encima del sticker */
+.entry-sticker::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 20px;
+  background-color: rgba(214, 201, 168, 0.65);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.ruled-border {
+  position: relative;
+}
+
+.ruled-border::before {
+  content: '── ✦ ── ❧ ── ✦ ── ❧ ── ✦ ── ❧ ── ✦ ──';
+  display: block;
+  text-align: center;
+  color: #a08060;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.ruled-border::after {
+  content: '── ✦ ── ❧ ── ✦ ── ❧ ── ✦ ── ❧ ── ✦ ──';
+  display: block;
+  text-align: center;
+  color: #a08060;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  margin-top: 1rem;
+  opacity: 0.6;
+}
+
+.entry-card {
+  transition: transform 0.3s ease;
+}
+
+.entry-card:hover {
+  transform: rotate(-0.4deg) translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+.prose-diary p {
+  font-size: 1rem;
+  line-height: 2rem;
+  font-style: italic;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.prose-diary p + p {
+  margin-top: 2rem;
+}
+
+.prose-diary h1,
+.prose-diary h2,
+.prose-diary h3 {
+  font-family: var(--font-script);
+  color: var(--color-forest);
+}

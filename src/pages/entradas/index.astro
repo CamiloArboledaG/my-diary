@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { getCollection } from 'astro:content';
+
+const allEntries = await getCollection('entries');
+const sorted = allEntries.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+---
+
+<Layout title="Todas las entradas — Mi Diario">
+  <div class="mb-8">
+    <h1 class="font-script text-4xl" style="color: #2d3b2a; font-size:2.5rem;">
+      Todas las entradas
+    </h1>
+    <p class="font-serif italic text-sm mt-1 opacity-40" style="color: #4a3d35;">
+      {sorted.length} {sorted.length === 1 ? 'página' : 'páginas'} escritas
+    </p>
+  </div>
+
+  {sorted.map((entry) => (
+    <EntryCard
+      title={entry.data.title}
+      date={entry.data.date}
+      excerpt={entry.data.excerpt}
+      slug={entry.id}
+      mood={entry.data.mood}
+    />
+  ))}
+</Layout>

@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string;
+  date: string;
+  excerpt: string;
+  slug: string;
+  mood?: string;
+}
+
+const { title, date, excerpt, slug, mood } = Astro.props;
+
+const dateObj = new Date(date + 'T00:00:00');
+const formatted = dateObj.toLocaleDateString('es-ES', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<a href={`/entradas/${slug}`} class="block entry-card">
+  <article
+    class="rounded-xl p-7 mb-6 shadow-sm border"
+    style="background-color: #f5f0e4; border-color: #c8b99a;"
+  >
+    <div class="flex items-center justify-between mb-3">
+      <time class="font-serif text-xs tracking-widest opacity-50" style="color: #4a3d35;">
+        {formatted}
+      </time>
+      {mood && (
+        <span class="text-lg" title={`Mood: ${mood}`}>{mood}</span>
+      )}
+    </div>
+
+    <h2 class="font-script mb-3" style="color: #2d3b2a; font-size:1.7rem;">
+      {title}
+    </h2>
+
+    <p class="font-serif text-sm leading-7 italic opacity-60" style="color: #1a1a1a;">
+      {excerpt}
+    </p>
+
+    <div class="mt-4 text-right">
+      <span class="font-script text-sm opacity-50" style="color: #6b4c3b;">leer más →</span>
+    </div>
+  </article>
+</a>

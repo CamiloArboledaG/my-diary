@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('entries');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const dateObj = new Date(entry.data.date + 'T00:00:00');
+const formatted = dateObj.toLocaleDateString('es-ES', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={`${entry.data.title} — Mi Diario`}>
+  <div class="mb-6">
+    <a href="/" class="font-serif text-xs tracking-widest opacity-40 hover:opacity-70 transition-opacity" style="color: #4a3d35;">
+      ← volver al inicio
+    </a>
+  </div>
+
+  <article
+    class="paper rounded-xl shadow-sm relative"
+    style="border: 1px solid #c8b99a; min-height: 400px;"
+  >
+    <header class="entry-sticker">
+      {entry.data.mood && (
+        <div class="text-3xl mb-2">{entry.data.mood}</div>
+      )}
+      <h1 class="font-script" style="color: #2d3b2a; font-size: 2.4rem; line-height:1.25;">
+        {entry.data.title}
+      </h1>
+      <time class="block mt-2 font-serif text-xs tracking-widest italic opacity-50" style="color: #4a3d35;">
+        {formatted}
+      </time>
+    </header>
+
+    <div class="prose-diary px-8 pb-8 max-w-none" id="prose-content">
+      <Content />
+    </div>
+  </article>
+
+  <script>
+    // Grid: líneas cada 32px, primera línea a 51px del top del artículo
+    // (background-position: 20px + 31px de ciclo del gradiente)
+    // baseline del texto ≈ 21px desde el top del line-box
+    // → padding-top válidos: 30 + N×32 (para que baseline caiga en una línea)
+    const GRID_SIZE = 32;
+    const BASE = 30; // 51 (primera línea) - 21 (baseline offset)
+
+    const sticker = document.querySelector('.entry-sticker') as HTMLElement;
+    const prose   = document.getElementById('prose-content') as HTMLElement;
+
+    function adjust() {
+      const minPaddingTop = sticker.offsetTop + sticker.offsetHeight + 8;
+      const N = Math.ceil((minPaddingTop - BASE) / GRID_SIZE);
+      prose.style.paddingTop = (BASE + N * GRID_SIZE) + 'px';
+    }
+
+    adjust();
+    new ResizeObserver(adjust).observe(sticker);
+  </script>
+
+  <div class="text-center mt-10">
+    <a href="/entradas" class="font-script opacity-50 hover:opacity-80 transition-opacity" style="font-size:1.1rem; color: #6b4c3b;">
+      ← ver todas las entradas
+    </a>
+  </div>
+</Layout>
