@@ -50,7 +50,7 @@ const formatted = dateObj.toLocaleDateString('es-ES', {
     </div>
   </article>
 
-  <script>
+  <script is:inline>
     // Grid: líneas cada 32px, primera línea a 51px del top del artículo
     // (background-position: 20px + 31px de ciclo del gradiente)
     // baseline del texto ≈ 21px desde el top del line-box
@@ -58,8 +58,8 @@ const formatted = dateObj.toLocaleDateString('es-ES', {
     const GRID_SIZE = 32;
     const BASE = 30; // 51 (primera línea) - 21 (baseline offset)
 
-    const sticker = document.querySelector('.entry-sticker') as HTMLElement;
-    const prose   = document.getElementById('prose-content') as HTMLElement;
+    const sticker = document.querySelector('.entry-sticker');
+    const prose   = document.getElementById('prose-content');
 
     function adjust() {
       const minPaddingTop = sticker.offsetTop + sticker.offsetHeight + 8;
